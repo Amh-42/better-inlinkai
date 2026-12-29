@@ -1,37 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+<img src=".github/banner.svg" alt="better-inlinkai: A small Better Auth experiment for InlinkAI sign in" width="100%">
 
-First, run the development server:
+<h3>A short experiment with Better Auth in Next.js: email, LinkedIn and passkey sign in.</h3>
+
+<p>
+<a href="#what-is-in-it">What is in it</a> ·
+<a href="#run-it">Run it</a>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Licence-All%20rights%20reserved-b91c1c?style=flat-square" alt="Licence: All rights reserved">
+<img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square" alt="Next.js: 15">
+<img src="https://img.shields.io/badge/Auth-Better%20Auth-111111?style=flat-square" alt="Auth: Better Auth">
+<img src="https://img.shields.io/badge/Status-Experiment-64748b?style=flat-square" alt="Status: Experiment">
+</p>
+
+</div>
+
+---
+
+This is an **authentication spike**, not a product. The home page is still the `create-next-app` default. For the InlinkAI application itself see inlinkai.
+
+## What is in it
+
+- `/login` with email and password, LinkedIn and passkey options
+- `/dashboard` that shows the current session and signs out
+- Better Auth on PostgreSQL with organization, two factor and passkey plugins
+
+The client does not register the two factor plugin and no two factor screens exist.
+
+## Run it
 
 ```bash
+npm install
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `DATABASE_URL`, `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+app/    login, dashboard and the auth API route
+lib/    Better Auth server and client setup
+```
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
+All rights reserved © Anwar Misbah. See [LICENSE.md](LICENSE.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# better-inlinkai
+<div align="center"><br><sub>Spike · Auth · Only</sub></div>
